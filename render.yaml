@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: model-dashboard
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "./start.sh"
+    # You can add more configurations here, e.g., healthCheck, scaling, etc.
+    # For example, to expose port 5000 (default for Flask)
+    # ports:
+    #   - port: 5000
