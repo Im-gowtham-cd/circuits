@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Analytics Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #333;
+        }
+        .chart-container {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Model Analytics Dashboard</h1>
+
+        <div class="chart-container">
+            <h2>Model Overview</h2>
+            <p><strong>Model Name:</strong> {{ analytics.model_name }}</p>
+            <p><strong>Training Accuracy:</strong> {{ analytics.training_accuracy }}</p>
+            <p><strong>Last Trained:</strong> {{ analytics.last_trained }}</p>
+            <p><strong>Total Samples:</strong> {{ analytics.total_samples }}</p>
+            <p><strong>Training Samples:</strong> {{ analytics.training_samples }}</p>
+            <p><strong>Testing Samples:</strong> {{ analytics.testing_samples }}</p>
+        </div>
+
+        <div class="chart-container">
+            <h2>Bar Graph: Circuits by Country</h2>
+            <img src="{{ url_for('static', filename='bar_chart.png') }}" alt="Bar Chart">
+        </div>
+
+        <div class="chart-container">
+            <h2>Pie Chart: Top Localities</h2>
+            <img src="{{ url_for('static', filename='pie_chart.png') }}" alt="Pie Chart">
+        </div>
+
+        <div class="chart-container">
+            <h2>Feature Importance / Lat-Long Plot</h2>
+            <img src="{{ url_for('static', filename='scatter_plot.png') }}" alt="Scatter Plot">
+        </div>
+
+    </div>
+</body>
+</html>
